@@ -20,5 +20,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/equipos', [EquipoController::class, 'index'])
         ->name('equipos.index');
 
+    Route::get('/equipos/crear', [EquipoController::class, 'create'])
+        ->name('equipos.create');
+    Route::post('/equipos', [EquipoController::class, 'store'])
+        ->name('equipos.store');
+
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 });
