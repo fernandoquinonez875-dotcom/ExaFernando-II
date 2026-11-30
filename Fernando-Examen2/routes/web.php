@@ -1,6 +1,6 @@
 <?php
 
-
+use App\Http\Controllers\EquipoController;
 use App\Http\Controllers\LoginController;
 use Illuminate\Support\Facades\Route;
 
@@ -13,7 +13,12 @@ Route::post('/login', [LoginController::class, 'store'])
     ->middleware('throttle:6,1')->name('login.store');
 
 Route::middleware('auth')->group(function () {
-    Route::view('/inicio', 'inicio')->name('inicio');
+    Route::get('/inicio', function () {
+        return redirect()->route('equipos.index');
+    })->name('inicio');
+
+    Route::get('/equipos', [EquipoController::class, 'index'])
+        ->name('equipos.index');
 
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 });
